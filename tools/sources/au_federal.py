@@ -220,8 +220,8 @@ class AUFederalRegisterSource(LegislationSource):
         urls = self._build_urls(act_id, latest_start, latest_docs)
         volumes = len(latest_docs)
 
-        total_pages = sum(d.get("pageCount", 0) for d in latest_docs)
-        total_bytes = sum(d.get("sizeInBytes", 0) for d in latest_docs)
+        total_pages = sum(d.get("pageCount") or 0 for d in latest_docs)
+        total_bytes = sum(d.get("sizeInBytes") or 0 for d in latest_docs)
         compilation = latest_docs[0].get("compilationNumber")
 
         return ActMetadata(
