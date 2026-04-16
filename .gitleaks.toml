@@ -11,4 +11,4 @@ tags = ["private", "bundle"]
 
 [rules.allowlist]
 regexTarget = "line"
-regexes = ['''github\.com/patrickSupernormal''']
+regexes = ['''github\.com/patrickSupernormal''', '''@patrickSupernormal''']
