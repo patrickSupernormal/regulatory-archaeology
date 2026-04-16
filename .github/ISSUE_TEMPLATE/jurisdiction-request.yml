@@ -1,0 +1,23 @@
+name: New Jurisdiction
+description: Request or propose support for a new jurisdiction
+labels: ["jurisdiction", "enhancement"]
+body:
+  - type: textarea
+    id: jurisdiction
+    attributes:
+      label: Which jurisdiction?
+      description: Country, state, or supranational body (e.g., UK, NSW Australia, EU).
+    validations:
+      required: true
+  - type: textarea
+    id: data-source
+    attributes:
+      label: Data source
+      description: URL of the legislation API, bulk download, or scraping target. Include details on API type (REST, OData, SPARQL, XML bulk), authentication requirements, and any known rate limits.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context
+      description: Anything else relevant (document formats, language considerations, known quirks).

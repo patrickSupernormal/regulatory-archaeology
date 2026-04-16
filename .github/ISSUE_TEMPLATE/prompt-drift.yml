@@ -1,0 +1,31 @@
+name: Prompt Drift
+description: Report extraction quality issues (missed provisions, incorrect classifications, schema violations)
+labels: ["prompt", "quality"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What went wrong?
+      description: Describe the extraction quality issue. Include the statute name and provision if possible.
+    validations:
+      required: true
+  - type: input
+    id: prompt-version
+    attributes:
+      label: Prompt version
+      description: "From the _meta block in your extraction JSON (e.g., v0.1)"
+  - type: input
+    id: model
+    attributes:
+      label: Model used
+      description: "From the _meta block (e.g., claude-opus-4-6)"
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected extraction
+      description: What should the extraction have captured?
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual extraction
+      description: What did the extraction produce instead? Paste the relevant JSON fragment.

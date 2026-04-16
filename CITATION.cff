@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this toolkit in research or policy work, please cite it using the metadata below."
+title: "regulatory-archaeology"
+type: software
+version: 0.1.0
+date-released: "2026-04-16"
+license: Apache-2.0
+repository-code: "https://github.com/patrickSupernormal/regulatory-archaeology"
+abstract: "Map the gap between AI capability and AI governance, jurisdiction by jurisdiction."
+authors:
+  - family-names: Brosnan
+    given-names: Patrick
+keywords:
+  - ai-governance
+  - ai-safety
+  - legislation
+  - regulatory
+  - policy
