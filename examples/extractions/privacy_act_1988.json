@@ -1,0 +1,418 @@
+{
+  "act_id": "C2004A03712",
+  "act_name": "Privacy Act 1988",
+  "compilation_date": "2025-06-10",
+  "total_pages": 471,
+  "extraction_date": "2026-04-14",
+  "summary": "The Privacy Act 1988 is Australia's core privacy legislation. It regulates how 'APP entities' (most Commonwealth agencies and private organisations with >$3M turnover) collect, use, disclose, store, and correct 'personal information'. The operative rules are the 13 Australian Privacy Principles (APPs) in Schedule 1, supplemented by a credit-reporting regime (Part IIIA), a data-breach notification regime (Part IIIC), and enforcement machinery administered by the Office of the Australian Information Commissioner (OAIC). The Act implements Australia's international privacy obligations and provides a civil-penalty regime with a maximum penalty of the greater of $50 million, 3x benefit obtained, or 30% of adjusted turnover. The Act does NOT contain a standalone AI governance framework.",
+  "ai_governance_scope": {
+    "directly_names_ai": false,
+    "direct_ai_references": [
+      {
+        "section": "s 6(1), definition of 'sensitive information', paragraph (d)",
+        "term": "automated",
+        "verbatim": "biometric information that is to be used for the purpose of automated biometric verification or biometric identification",
+        "assessment": "Incidental. 'Automated' qualifies 'biometric verification/identification' to scope what counts as sensitive information. Does not regulate the automation itself; treats the biometric data as a higher-risk category requiring consent under APP 3.3. This is the ONLY appearance of the word 'automated' in the operative text of the Act."
+      }
+    ],
+    "covers_automated_decisions_implicitly": false,
+    "covers_biometrics": true,
+    "covers_profiling": false,
+    "covers_data_for_ai_training": true,
+    "assessment": "The Act regulates AI systems indirectly through the APPs -- any AI that processes personal information of Australians is bound by APPs 3 (collection), 5 (notification), 6 (use/disclosure), 8 (cross-border), 10 (quality), 11 (security), and 13 (correction). But there is no AI-specific regime: no automated-decision-making rights equivalent to GDPR Art 22, no algorithmic transparency requirements, no mandatory AI impact assessment, no explicit training-data rules. The recent Privacy and Other Legislation Amendment Act 2024 (No. 128) is reflected in this compilation but introduces no ADM rights into operative text -- the ADM-related amendments commence at a later date and are not in this text."
+  },
+  "provisions": [
+    {
+      "id": "p001",
+      "section": "s 2A",
+      "title": "Objects of the Act",
+      "category": "other",
+      "substantive_summary": "Lists 8 objects including: promote privacy protection, balance privacy against entity interests, provide nationally consistent regulation, promote responsible and transparent handling of personal information, facilitate free flow of information across borders, provide complaint mechanism, implement international obligations.",
+      "ai_relevance": "medium",
+      "ai_relevance_note": "Object (d) -- 'to promote responsible and transparent handling of personal information by entities' -- could textually accommodate AI-specific transparency requirements but currently has no operative provisions that compel AI disclosure. The objects are interpretive, not substantive.",
+      "cross_references": []
+    },
+    {
+      "id": "p002",
+      "section": "s 6(1), definition of 'personal information'",
+      "title": "Personal information (scoping definition)",
+      "category": "definitions",
+      "substantive_summary": "Personal information is 'information or an opinion about an identified individual, or an individual who is reasonably identifiable' whether or not true and whether or not in material form. This is the scope gate for the entire Act.",
+      "ai_relevance": "high",
+      "ai_relevance_note": "Critical for AI governance. The 'reasonably identifiable' test determines whether AI inference outputs (e.g., inferred characteristics, de-anonymisation via pattern matching) count as personal information. Australian case law (Privacy Commissioner v Telstra [2017] FCAFC 4) narrowed the test in ways that may exclude many AI-inferred data points from protection. This creates a coverage gap for AI systems that operate on data that 'is about' someone but not obviously 'identifies' them.",
+      "verbatim_quote": "personal information means information or an opinion about an identified individual, or an individual who is reasonably identifiable",
+      "cross_references": [
+        "s 6(1)"
+      ]
+    },
+    {
+      "id": "p003",
+      "section": "s 6(1), definition of 'sensitive information'",
+      "title": "Sensitive information (incl biometric)",
+      "category": "definitions",
+      "substantive_summary": "Defines sensitive information as personal information about: racial/ethnic origin, political opinions, religious beliefs, trade union membership, sexual orientation, criminal record; health information; genetic information; biometric information used for automated verification/identification; biometric templates.",
+      "ai_relevance": "high",
+      "ai_relevance_note": "The only place 'automated' appears. Biometric data used for automated verification/identification is elevated to 'sensitive' triggering APP 3.3 consent requirements. Does not regulate AI use of biometrics more generally (e.g., training models on biometric data is not explicitly addressed beyond APP 3 collection rules).",
+      "verbatim_quote": "biometric information that is to be used for the purpose of automated biometric verification or biometric identification; or ... biometric templates",
+      "cross_references": [
+        "APP 3.3"
+      ]
+    },
+    {
+      "id": "p004",
+      "section": "Schedule 1, APP 1",
+      "title": "APP 1 - Open and transparent management of personal information",
+      "category": "transparency",
+      "substantive_summary": "APP entities must manage personal information in an open and transparent way. Requires each entity to have a clearly expressed, up-to-date APP privacy policy; policy must include kinds of personal information collected, how it is collected and held, purposes of collection/use/disclosure, how to access/correct, and complaint mechanism.",
+      "ai_relevance": "medium",
+      "ai_relevance_note": "APP 1 does NOT require disclosure of AI/algorithmic processing, automated decision-making, model training, or profiling. OAIC guidance encourages such disclosure but it is non-binding. This is the single largest structural gap vs. GDPR Art 13-14 which explicitly require disclosure of 'automated decision-making, including profiling' and 'meaningful information about the logic involved'.",
+      "verbatim_quote": "An APP entity must manage personal information in an open and transparent way",
+      "cross_references": []
+    },
+    {
+      "id": "p005",
+      "section": "Schedule 1, APP 3",
+      "title": "APP 3 - Collection of solicited personal information",
+      "category": "data-protection",
+      "substantive_summary": "APP entities may only collect personal information that is reasonably necessary for their functions/activities. Sensitive information requires consent unless an exception applies. Collection must be by lawful and fair means and, where practicable, directly from the individual.",
+      "ai_relevance": "high",
+      "ai_relevance_note": "Governs AI training-data collection. The 'reasonably necessary' test is the main constraint on mass data scraping for model training. 'Fair means' is the implicit restriction on covert data collection by AI systems. Web-scraped training datasets (common in generative AI) are likely in breach if they include Australians' personal information collected without consent or fair notice -- but enforcement is complaint-driven and has not yet produced a headline AI-training case.",
+      "cross_references": [
+        "s 6(1) sensitive information",
+        "APP 3.3",
+        "APP 3.5"
+      ]
+    },
+    {
+      "id": "p006",
+      "section": "Schedule 1, APP 5",
+      "title": "APP 5 - Notification of collection of personal information",
+      "category": "transparency",
+      "substantive_summary": "At or before collection (or as soon as practicable after), the entity must take reasonable steps to notify the individual of: the entity's identity and contact details, the fact of collection and how/why, consequences if information not collected, usual recipients, and whether the information is likely to be disclosed to overseas recipients.",
+      "ai_relevance": "medium",
+      "ai_relevance_note": "Does not require notification that personal information will be used to train AI models or subjected to automated decision-making. The 'purposes of collection' disclosure is usually drafted broadly ('to improve our services') which courts have accepted. No AI-specific notification obligation.",
+      "cross_references": []
+    },
+    {
+      "id": "p007",
+      "section": "Schedule 1, APP 6",
+      "title": "APP 6 - Use or disclosure of personal information",
+      "category": "data-protection",
+      "substantive_summary": "An APP entity that holds personal information collected for a 'primary purpose' may only use/disclose it for a 'secondary purpose' if the individual would reasonably expect it, or consent applies, or specific exceptions apply (law enforcement, permitted general situations, etc.).",
+      "ai_relevance": "high",
+      "ai_relevance_note": "The primary/secondary purpose test is the main doctrinal tool for constraining AI training on data collected for other purposes. E.g., customer-service chat logs collected to answer queries cannot be re-used to train a model unless the individual 'would reasonably expect' it -- a fact-dependent test that has not been decisively applied to AI training in Australian litigation.",
+      "cross_references": [
+        "APP 6.1",
+        "APP 6.2"
+      ]
+    },
+    {
+      "id": "p008",
+      "section": "Schedule 1, APP 7",
+      "title": "APP 7 - Direct marketing",
+      "category": "data-protection",
+      "substantive_summary": "Organisations may only use personal information for direct marketing in specified circumstances and must provide a simple opt-out.",
+      "ai_relevance": "medium",
+      "ai_relevance_note": "Governs AI-driven personalised advertising and marketing automation. Does not address algorithmic price discrimination, dark patterns, or inferred characteristic targeting beyond the general APP 7 framework.",
+      "cross_references": []
+    },
+    {
+      "id": "p009",
+      "section": "Schedule 1, APP 8",
+      "title": "APP 8 - Cross-border disclosure of personal information",
+      "category": "data-protection",
+      "substantive_summary": "Before disclosing personal information to an overseas recipient, the entity must take reasonable steps to ensure the recipient does not breach the APPs. Exceptions where the overseas jurisdiction has substantially similar law, or the individual consents after being informed of risks.",
+      "ai_relevance": "high",
+      "ai_relevance_note": "Applies to all cloud-hosted AI (OpenAI, Anthropic, Google, AWS Bedrock) when Australian personal information is sent to servers overseas. The 'reasonably similar law' test excludes the US (no federal privacy law). Consent-based disclosure is permissible but rarely documented in AI product TOS. Compliance here is genuinely difficult -- most Australian businesses using foreign AI are in grey territory.",
+      "cross_references": [
+        "APP 8.2"
+      ]
+    },
+    {
+      "id": "p010",
+      "section": "Schedule 1, APP 10",
+      "title": "APP 10 - Quality of personal information",
+      "category": "data-protection",
+      "substantive_summary": "An APP entity must take reasonable steps to ensure personal information collected is accurate, up-to-date and complete; and that personal information used/disclosed is accurate, up-to-date, complete and relevant having regard to the purpose of use/disclosure.",
+      "ai_relevance": "high",
+      "ai_relevance_note": "Potentially the strongest implicit AI provision. Hallucinated AI outputs about identifiable individuals breach APP 10. Inferred characteristics that are inaccurate (e.g., incorrect demographic inference) breach APP 10. No published determination has applied APP 10 to AI outputs but the logic is direct.",
+      "cross_references": []
+    },
+    {
+      "id": "p011",
+      "section": "Schedule 1, APP 11",
+      "title": "APP 11 - Security of personal information",
+      "category": "data-protection",
+      "substantive_summary": "Entity must take reasonable steps to protect personal information from misuse, interference, loss, unauthorised access, modification or disclosure. Must destroy or de-identify information no longer needed.",
+      "ai_relevance": "high",
+      "ai_relevance_note": "Applies to AI training datasets and model weights that encode personal information. Model-inversion and membership-inference attacks are a live APP 11 concern -- a model that memorises training data is effectively 'disclosing' it. No Australian determination addresses this yet.",
+      "cross_references": []
+    },
+    {
+      "id": "p012",
+      "section": "Schedule 1, APP 13",
+      "title": "APP 13 - Correction of personal information",
+      "category": "data-protection",
+      "substantive_summary": "Individuals may request correction of personal information held by the entity. Entity must take reasonable steps to correct.",
+      "ai_relevance": "high",
+      "ai_relevance_note": "APP 13 could be stretched to require correction of AI-inferred incorrect outputs about an individual -- but 'held' information is typically interpreted as stored data, not on-demand model outputs. The gap: a customer cannot force an AI system to stop generating incorrect inferences about them, only to correct stored records.",
+      "cross_references": []
+    },
+    {
+      "id": "p013",
+      "section": "Part IIIC, ss 26WA-26XH",
+      "title": "Notifiable Data Breaches scheme",
+      "category": "data-protection",
+      "substantive_summary": "Mandatory notification regime for 'eligible data breaches' -- unauthorised access/disclosure/loss of personal information likely to result in 'serious harm'. Notification to OAIC and affected individuals required within 30 days of awareness.",
+      "ai_relevance": "medium",
+      "ai_relevance_note": "Applies when AI systems suffer breaches. Prompt-injection attacks exfiltrating system data, or training-data leakage via model outputs, would trigger NDB if they meet the 'serious harm' threshold. No published AI-specific NDB determinations as of this extraction.",
+      "cross_references": []
+    },
+    {
+      "id": "p014",
+      "section": "Part IIIA, ss 19-25B",
+      "title": "Credit Reporting regime",
+      "category": "data-protection",
+      "substantive_summary": "Detailed rules on who can collect, hold, use and disclose credit information. Prescribes what counts as credit information, default information, repayment history etc. Establishes a separate Credit Reporting Code.",
+      "ai_relevance": "medium",
+      "ai_relevance_note": "Credit scoring is algorithmic. Part IIIA regulates credit INFORMATION but not credit SCORING MODELS. A bank using ML for credit decisions complies by managing the inputs correctly; it does not need to disclose model logic, feature weights, or give individuals a right to explanation. This is a pure algorithmic-transparency gap.",
+      "cross_references": [
+        "s 6G (credit provider definition)",
+        "CR Code"
+      ]
+    },
+    {
+      "id": "p015",
+      "section": "Part V, ss 36A-70B",
+      "title": "Investigation and enforcement",
+      "category": "enforcement",
+      "substantive_summary": "Information Commissioner powers to investigate own-motion or upon complaint; make determinations; seek civil penalties via Federal Court or Federal Circuit Court. Maximum penalty for serious/repeated interference: greater of $50M, 3x benefit, or 30% of adjusted turnover (increased by 2022 amendments).",
+      "ai_relevance": "medium",
+      "ai_relevance_note": "Enforcement applies to APP breaches including those caused by AI systems. However, complaints are individual-driven and proving 'interference with privacy' for collective algorithmic harm (e.g., systematic discrimination in outputs) is procedurally difficult. No class-action mechanism for privacy breaches; the statutory tort in Schedule 2 is limited to 'serious invasions' and excludes most algorithmic harm scenarios.",
+      "cross_references": [
+        "Schedule 2"
+      ]
+    },
+    {
+      "id": "p016",
+      "section": "Schedule 2",
+      "title": "Statutory tort for serious invasions of privacy",
+      "category": "other",
+      "substantive_summary": "Creates a cause of action for 'serious invasions of privacy' -- either intrusion upon seclusion, or misuse of private information. Individual plaintiff must prove fault (intentional or reckless), reasonable expectation of privacy, and that public interest does not favour the invasion.",
+      "ai_relevance": "medium",
+      "ai_relevance_note": "Recent addition (2024 amendments). Potentially applies to AI-mediated privacy invasions (surveillance AI, stalkerware, non-consensual image generation). Fault requirement (intentional/reckless) may be difficult to prove for emergent AI behaviour -- who is the 'reckless' actor when a model outputs private information it inferred? Test not yet applied to AI facts.",
+      "cross_references": []
+    }
+  ],
+  "definitions": [
+    {
+      "term": "personal information",
+      "section": "s 6(1)",
+      "verbatim": "information or an opinion about an identified individual, or an individual who is reasonably identifiable: whether the information or opinion is true or not; and whether the information or opinion is recorded in a material form or not",
+      "ai_relevance_note": "Gating definition for all APPs. AI outputs that 'are about' identified individuals fall inside; outputs that operate on aggregate or de-identified data fall outside. The Telstra case narrowed 'about' meaningfully for AI inference contexts."
+    },
+    {
+      "term": "sensitive information",
+      "section": "s 6(1)",
+      "verbatim": "includes ... biometric information that is to be used for the purpose of automated biometric verification or biometric identification; or biometric templates",
+      "ai_relevance_note": "Only place 'automated' appears in the operative text. Triggers APP 3.3 consent requirement."
+    },
+    {
+      "term": "APP entity",
+      "section": "s 6(1)",
+      "verbatim": "means an agency or organisation",
+      "ai_relevance_note": "Scope boundary. Excludes small businesses (<$3M turnover, s 6D) which means most AI startups and many SMEs deploying AI tools are outside the regulatory perimeter."
+    },
+    {
+      "term": "interference with the privacy of an individual",
+      "section": "s 13",
+      "verbatim": "An act or practice by an APP entity is an interference with the privacy of an individual if the act or practice breaches an Australian Privacy Principle in relation to personal information about the individual",
+      "ai_relevance_note": "The doctrinal hook for enforcement. AI-mediated APP breaches are 'interferences' but aggregated/systemic algorithmic harms are difficult to translate into individual interference claims."
+    }
+  ],
+  "cross_references_external": [
+    {
+      "to_act": "Australian Information Commissioner Act 2010",
+      "mechanism": "defined-in",
+      "note": "Establishes the OAIC which enforces the Privacy Act. Any changes to OAIC powers/resources affect AI enforcement capacity."
+    },
+    {
+      "to_act": "Freedom of Information Act 1982",
+      "mechanism": "references",
+      "note": "OAIC has dual FOI/Privacy role. APP 12 (access to personal information) interacts with FOI requests for government-held information including AI system outputs."
+    },
+    {
+      "to_act": "Criminal Code Act 1995",
+      "mechanism": "incorporates",
+      "note": "s 3A applies Criminal Code to Privacy Act offences. Criminal Code contains Australia's only 'artificial intelligence' textual reference (in deepfake CSAM provisions)."
+    },
+    {
+      "to_act": "Regulatory Powers (Standard Provisions) Act 2014",
+      "mechanism": "incorporates",
+      "note": "Civil penalty machinery. Determines how penalties are assessed and pursued for Privacy Act breaches including AI-mediated ones."
+    },
+    {
+      "to_act": "Australian Human Rights Commission Act 1986",
+      "mechanism": "references",
+      "note": "AHRC handles discrimination complaints, which can intersect with algorithmic discrimination. No formal coordination mechanism with OAIC for AI-mediated harms that are both privacy breaches and discrimination."
+    },
+    {
+      "to_act": "Spam Act 2003",
+      "mechanism": "references",
+      "note": "APP 7 (direct marketing) coexists with Spam Act. AI-generated marketing subject to both regimes."
+    },
+    {
+      "to_act": "Telecommunications Act 1997",
+      "mechanism": "references",
+      "note": "APP 8 (cross-border) and data breach obligations intersect with carrier data-retention rules."
+    },
+    {
+      "to_act": "Administrative Decisions (Judicial Review) Act 1977",
+      "mechanism": "references",
+      "note": "Individuals challenging government AI-mediated decisions rely on ADJR Act, not Privacy Act. Privacy Act does not provide a standalone right to challenge automated decisions."
+    }
+  ],
+  "enforcement_mechanisms": [
+    {
+      "body": "Information Commissioner (OAIC)",
+      "mechanism": "investigation and determination (Part V)",
+      "max_penalty": "compensation for loss/damage; apology; injunction-equivalent determinations",
+      "applicability_to_ai": "medium"
+    },
+    {
+      "body": "Federal Court / Federal Circuit Court",
+      "mechanism": "civil penalty orders for serious or repeated interference (s 13G)",
+      "max_penalty": "greater of $50M, 3x benefit, or 30% of adjusted turnover",
+      "applicability_to_ai": "medium"
+    },
+    {
+      "body": "Individual plaintiff (Schedule 2 statutory tort)",
+      "mechanism": "civil action for serious invasions of privacy",
+      "max_penalty": "damages (including aggravated), injunction, account of profits",
+      "applicability_to_ai": "low"
+    },
+    {
+      "body": "Criminal Code machinery (via s 3A)",
+      "mechanism": "criminal offences (limited - mostly Part III officer secrecy)",
+      "max_penalty": "varies",
+      "applicability_to_ai": "low"
+    }
+  ],
+  "gaps_and_ambiguities": [
+    {
+      "issue": "No right equivalent to GDPR Art 22 (automated decision-making)",
+      "significance": "high",
+      "note": "Australian individuals have no general right to not be subject to purely automated decisions, no right to human review of automated decisions, and no right to explanation of logic involved. The 2024 amendments include ADM provisions that have not yet commenced. This is the single largest structural gap."
+    },
+    {
+      "issue": "No mandatory AI disclosure under APP 1 or APP 5",
+      "significance": "high",
+      "note": "Privacy policies and collection notices do not have to disclose AI/ML use, model training, profiling, or inferred characteristic generation. OAIC guidance encourages but does not require. Amendment would be simple (add explicit AI disclosure to APP 1.4 and APP 5.2)."
+    },
+    {
+      "issue": "Small-business exemption excludes most AI developers (s 6D)",
+      "significance": "high",
+      "note": "Businesses with <$3M turnover are exempt. This captures most AI startups building models on Australian data. The exemption was designed for the 1988 economy, not the 2020s AI development landscape. Stretch interpretation is not possible; requires amendment."
+    },
+    {
+      "issue": "No algorithmic transparency / explainability requirement",
+      "significance": "high",
+      "note": "No provision requires an entity to explain model logic, publish algorithmic audits, register high-risk AI systems, or provide meaningful information about automated processing. Gap vs EU AI Act (Art 13 transparency, Art 14 human oversight), Canada AIDA (high-impact system obligations), and even some US state laws (Colorado SB21-169 algorithmic bias testing)."
+    },
+    {
+      "issue": "'Reasonably identifiable' test narrow after Telstra [2017]",
+      "significance": "high",
+      "note": "FCAFC in Privacy Commissioner v Telstra [2017] FCAFC 4 narrowed 'personal information' to require that information be 'about' a person, not merely 'related to' them. This is bad for AI governance because AI inferences often sit in the 'related but not identified' zone. Amendment would restore protective scope."
+    },
+    {
+      "issue": "No training data rules",
+      "significance": "high",
+      "note": "The Act regulates personal information collected from individuals but has no specific rules on bulk training-data scraping, synthetic data generation from personal information, or re-use of already-collected datasets for ML training. Stretch interpretation via APP 3 ('reasonably necessary' and 'fair means') and APP 6 (primary/secondary purpose) is possible but has not been tested for model training at scale."
+    },
+    {
+      "issue": "No inferred-characteristic rights",
+      "significance": "high",
+      "note": "If an AI infers that a user is likely LGBTQ, politically progressive, or in poor health, those inferences may or may not count as 'personal information' depending on identifiability. Even if they do, APP 13 (correction) is about stored records, not on-demand inference. No right to prevent future inferences."
+    },
+    {
+      "issue": "No mandatory AI risk or impact assessment",
+      "significance": "medium",
+      "note": "Privacy Impact Assessments are recommended but not mandatory except for certain Commonwealth agencies. Gap vs EU AI Act mandatory conformity assessments for high-risk systems."
+    },
+    {
+      "issue": "Cross-border disclosure test (APP 8) weak for AI services",
+      "significance": "medium",
+      "note": "Using US-hosted AI is a daily activity for most Australian organisations. APP 8 compliance is rarely documented. Enforcement posture creates de facto tolerance."
+    },
+    {
+      "issue": "Statutory tort fault requirement problematic for emergent AI",
+      "significance": "medium",
+      "note": "Schedule 2 tort requires intentional or reckless fault. Emergent AI behaviour (model outputs the developer didn't anticipate) struggles to meet this test. The causation chain from developer decision to harmful output is legally underdeveloped in Australia."
+    },
+    {
+      "issue": "Sensitive information definition narrow for AI context",
+      "significance": "medium",
+      "note": "Biometric data is covered only when used for 'automated verification or identification'. AI-generated biometric inferences (e.g., emotion detection from face, sexual orientation inference) are not clearly covered. 'Sensitive information' also excludes precise location data which is highly re-identifying and central to modern AI profiling."
+    },
+    {
+      "issue": "Class-action / collective enforcement absent",
+      "significance": "medium",
+      "note": "Privacy Act enforcement is individual-driven. Aggregate algorithmic harms (systematic discrimination, mass scraping) fit poorly into a complaint-by-complaint model. Some structural AI harms may be procedurally unenforceable."
+    }
+  ],
+  "international_comparison_hooks": [
+    {
+      "instrument": "GDPR Art 22 (automated decision-making)",
+      "alignment": "gap",
+      "note": "No Australian equivalent. Art 22 gives EU data subjects the right not to be subject to solely automated decisions, with exceptions requiring safeguards including human intervention and explanation."
+    },
+    {
+      "instrument": "GDPR Art 13-14 (transparency about profiling/ADM)",
+      "alignment": "gap",
+      "note": "APP 5 requires collection-notice but not disclosure of automated processing, profiling, or meaningful information about the logic involved. Partial alignment only."
+    },
+    {
+      "instrument": "GDPR Art 35 (data protection impact assessment)",
+      "alignment": "partial",
+      "note": "PIAs are recommended in Australia but not mandatory for private entities. Commonwealth agencies have stronger PIA obligations via Privacy (Australian Government Agencies - Governance) APP Code 2017."
+    },
+    {
+      "instrument": "EU AI Act Art 6 (high-risk system classification)",
+      "alignment": "gap",
+      "note": "No risk-tiered approach in Australian privacy law. All AI deployments are treated under the same APP framework regardless of potential harm."
+    },
+    {
+      "instrument": "EU AI Act Art 13 (transparency)",
+      "alignment": "gap",
+      "note": "No equivalent algorithmic transparency obligation."
+    },
+    {
+      "instrument": "EU AI Act Art 14 (human oversight)",
+      "alignment": "gap",
+      "note": "No equivalent."
+    },
+    {
+      "instrument": "Canada AIDA high-impact system obligations",
+      "alignment": "gap",
+      "note": "No Canadian-style high-impact system designation, no registry of AI systems, no mandatory bias audits."
+    },
+    {
+      "instrument": "Canada PIPEDA principles",
+      "alignment": "aligned",
+      "note": "Both Commonwealth privacy statutes share the OECD privacy principles lineage. Base-level alignment on collection, use, disclosure, security."
+    },
+    {
+      "instrument": "Colorado SB21-169 (bias testing for insurance algorithms)",
+      "alignment": "gap",
+      "note": "No sector-specific algorithmic bias testing obligations in Australian law."
+    }
+  ],
+  "extraction_notes": "Compilation 103 reflects amendments including the Privacy and Other Legislation Amendment Act 2024 (No. 128, 2024). That amendment's automated decision-making transparency provisions are not in the operative text of this compilation -- they commence at a later date and were not yet active as at 10 June 2025. This extraction should be re-run after the ADM provisions commence to update operative-text findings. The finding that 'automated' appears only once is specific to this compilation and this phrasing; synonyms like 'computational', 'electronic', and 'mechanical' are present in other contexts unrelated to AI. Text converted from DOCX via pandoc; TOC entries with '#_Toc...' anchors appear throughout the document and may occasionally conflict with section-number parsing.",
+  "_meta": {
+    "prompt_version": "0.1",
+    "model": "claude-opus-4-6",
+    "toolkit_version": "0.1.0",
+    "extracted_at": "2026-04-15",
+    "source_url": "https://www.legislation.gov.au/C2004A03712/latest"
+  }
+}

@@ -1,0 +1,106 @@
+# Australian Federal Register of Legislation configuration.
+#
+# All AU-specific constants live here. Python code in
+# tools/sources/au_federal.py reads this file at runtime.
+# No other file should contain the legislation.gov.au domain.
+
+api_base: "https://api.prod.legislation.gov.au/v1"
+crawl_delay: 2.0
+
+# OData filter for enumerating in-force principal Commonwealth acts.
+query_filter: "collection eq 'Act' and isInForce eq true and isPrincipal eq true"
+
+# URL template for downloading documents from the public website.
+# Placeholders:
+#   {act_id}    - legislation register ID (e.g. C2004A03712)
+#   {effective} - effective date as YYYY-MM-DD
+#   {segment}   - "original" for single-volume, volume number for multi-volume
+#   {format}    - "word" or "pdf"
+url_template: "https://www.legislation.gov.au/{act_id}/{effective}/{effective}/text/{segment}/{format}"
+
+# OData page size for paginated queries.
+page_size: 100
+
+# Acts to exclude from candidate manifests. These are false positives
+# that keyword matching catches but are irrelevant to AI governance.
+exclude_ids:
+  - "C2004A04826"   # Human Rights (Sexual Conduct) Act 1994
+  - "C2015A00069"   # Australian Small Business Ombudsman
+  - "C2015A00070"   # Australian Small Business Ombudsman (Consequential)
+
+# Acts that must always be kept even if their titles match a noise
+# pattern (amendment, transitional, consequential, etc.).
+principal_allowlist:
+  - "C2004A03712"   # Privacy Act 1988
+  - "C2021A00076"   # Online Safety Act 2021
+  - "C2004A01387"   # Surveillance Devices Act 2004
+  - "C2004A02124"   # Telecommunications (Interception and Access) Act 1979
+  - "C2006A00169"   # Anti-Money Laundering and Counter-Terrorism Financing Act 2006
+
+# Title substrings that indicate amendment / transitional / consequential
+# acts rather than principal regulatory acts. Acts matching these
+# patterns are dropped unless they appear in the principal_allowlist.
+noise_patterns:
+  - "(Consequential Amendments)"
+  - "(Consequential and Transitional"
+  - "(Transitional Provisions"
+  - "(Transitional and Consequential"
+  - "(Rewrite) Transition"
+  - "(Clarke Review)"
+  - "Amendment ("
+  - "Amendment Act"
+  - "and Related Measures)"
+  - "(One-off Payments"
+  - "Amendment (Reform)"
+  - "Amendment (Schoolkids"
+  - "(Fees) Act"
+  - "(Charges) Act"
+  - "Charges (Imposition"
+  - "(Charges\u2014"
+  - "(Imposition\u2014"
+
+# Title-keyword tiers for candidate building. These match act
+# titles (not full text) to identify candidate legislation.
+title_keyword_tiers:
+  1:
+    - "Privacy"
+    - "Online Safety"
+    - "Consumer Data Right"
+    - "Surveillance Devices"
+    - "Telecommunications (Interception"
+  2:
+    - "Competition and Consumer"
+    - "Age Discrimination"
+    - "Disability Discrimination"
+    - "Sex Discrimination"
+    - "Racial Discrimination"
+    - "Australian Human Rights Commission"
+    - "Electronic Transactions"
+    - "My Health Records"
+    - "Freedom of Information"
+    - "Administrative Decisions"
+    - "Anti-Money Laundering"
+    - "Security of Critical Infrastructure"
+    - "Fair Work Act"
+    - "Therapeutic Goods"
+    - "Criminal Code"
+    - "Broadcasting Services"
+    - "Road Vehicle Standards"
+    - "Biosecurity Act"
+    - "Financial Sector (Collection of Data)"
+    - "Australian Security Intelligence"
+    - "Intelligence Services Act"
+  3:
+    - "Social Security (Administration)"
+    - "Migration Act"
+    - "Corporations Act"
+    - "National Consumer Credit"
+    - "Spam"
+    - "Copyright Act"
+    - "Australian Information Commissioner"
+    - "Notifiable Data Breaches"
+    - "Do Not Call Register"
+
+# Reference to the keyword file used for full-text scanning.
+# Resolved relative to config/keywords/.
+keyword_tiers_ref: ai_governance.yaml
