@@ -40,6 +40,9 @@ Homepage = "https://github.com/patrickSupernormal/regulatory-archaeology"
 Repository = "https://github.com/patrickSupernormal/regulatory-archaeology"
 Issues = "https://github.com/patrickSupernormal/regulatory-archaeology/issues"
 
+[tool.hatch.build.targets.wheel]
+packages = ["tools"]
+
 [tool.ruff]
 target-version = "py311"
 line-length = 120

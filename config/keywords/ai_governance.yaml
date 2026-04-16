@@ -1,0 +1,39 @@
+# AI governance keyword tiers for legislation scanning.
+#
+# These patterns are jurisdiction-neutral: they match English-language
+# AI/automated-decision-making terminology that appears across AU, UK,
+# NZ, CA, and EU legislation.
+#
+# Each pattern is a Python regex. Use raw regex features like \b for
+# word boundaries, [\- ]? for optional hyphens/spaces, etc.
+#
+# Tiers:
+#   strong  - high-confidence signals; a match almost certainly means
+#             the legislation contains relevant provisions
+#   medium  - moderate-confidence signals; human review needed to
+#             confirm relevance
+
+strong:
+  - "automated decision[\\- ]?making"
+  - "automated decision"
+  - "artificial intelligence"
+  - "\\bAI system\\b"
+  - "\\bAI[\\- ]generated\\b"
+  - "machine learning"
+  - "neural network"
+  - "algorithmic management"
+  - "algorithmic assessment"
+  - "automated processing"
+  - "automated system"
+  - "computer[\\- ]assisted decision"
+  - "computer[\\- ]generated"
+  - "machine[\\- ]generated"
+
+medium:
+  - "\\balgorithm\\b"
+  - "\\balgorithmic\\b"
+  - "\\bautomated process\\b"
+  - "predictive analytics"
+  - "facial recognition"
+  - "biometric"
+  - "profiling"

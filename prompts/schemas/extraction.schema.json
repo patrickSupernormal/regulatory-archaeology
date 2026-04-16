@@ -1,0 +1,324 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/patrickSupernormal/regulatory-archaeology/prompts/schemas/extraction.schema.json",
+  "title": "AI Governance Provision Extraction",
+  "description": "Structured extraction of AI-governance-relevant provisions from a single statute. Each extraction captures direct AI references, implicit coverage, definitions, enforcement mechanisms, gaps, and international comparison hooks.",
+  "type": "object",
+  "required": [
+    "act_id",
+    "act_name",
+    "compilation_date",
+    "total_pages",
+    "extraction_date",
+    "summary",
+    "ai_governance_scope",
+    "provisions",
+    "definitions",
+    "cross_references_external",
+    "enforcement_mechanisms",
+    "gaps_and_ambiguities",
+    "international_comparison_hooks",
+    "_meta"
+  ],
+  "properties": {
+    "act_id": {
+      "type": "string",
+      "description": "Unique identifier for the act (e.g. C2004A03712)"
+    },
+    "act_name": {
+      "type": "string",
+      "description": "Full name of the act"
+    },
+    "compilation_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date of the compilation being extracted (YYYY-MM-DD)"
+    },
+    "total_pages": {
+      "type": "integer",
+      "description": "Total pages in the source document"
+    },
+    "extraction_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date this extraction was performed (YYYY-MM-DD)"
+    },
+    "summary": {
+      "type": "string",
+      "description": "2-4 sentence orientation: what the act does, who it affects, who enforces it"
+    },
+    "ai_governance_scope": {
+      "type": "object",
+      "required": [
+        "directly_names_ai",
+        "direct_ai_references",
+        "covers_automated_decisions_implicitly",
+        "covers_biometrics",
+        "covers_profiling",
+        "covers_data_for_ai_training",
+        "assessment"
+      ],
+      "properties": {
+        "directly_names_ai": {
+          "type": "boolean",
+          "description": "Whether the act contains any literal use of 'artificial intelligence', 'AI', 'machine learning'"
+        },
+        "direct_ai_references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["section", "term", "verbatim", "assessment"],
+            "properties": {
+              "section": {
+                "type": "string",
+                "description": "Section reference (e.g. s 474.22A(1))"
+              },
+              "term": {
+                "type": "string",
+                "description": "The AI-related term found (e.g. artificial intelligence, AI, machine learning, automated)"
+              },
+              "verbatim": {
+                "type": "string",
+                "description": "Short verbatim quote (<30 words) showing the usage in context"
+              },
+              "assessment": {
+                "type": "string",
+                "description": "One-line note on whether this is substantive AI governance or incidental"
+              }
+            }
+          }
+        },
+        "covers_automated_decisions_implicitly": {
+          "type": "boolean"
+        },
+        "covers_biometrics": {
+          "type": "boolean"
+        },
+        "covers_profiling": {
+          "type": "boolean"
+        },
+        "covers_data_for_ai_training": {
+          "type": "boolean"
+        },
+        "assessment": {
+          "type": "string",
+          "description": "2-3 sentences on whether this act regulates AI in practice, even if the word is not used"
+        }
+      }
+    },
+    "provisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "section",
+          "title",
+          "category",
+          "substantive_summary",
+          "ai_relevance",
+          "ai_relevance_note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Sequential identifier (e.g. p001, p002)"
+          },
+          "section": {
+            "type": "string",
+            "description": "Section reference (e.g. Part IIIC, s 26WA)"
+          },
+          "title": {
+            "type": "string",
+            "description": "Short title of the provision"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "data-protection",
+              "automated-decision",
+              "transparency",
+              "enforcement",
+              "definitions",
+              "surveillance",
+              "discrimination",
+              "safety",
+              "other"
+            ]
+          },
+          "substantive_summary": {
+            "type": "string",
+            "description": "2-4 sentences on what the provision requires or prohibits"
+          },
+          "ai_relevance": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "ai_relevance_note": {
+            "type": "string",
+            "description": "Why it matters for AI governance; how it applies to AI systems in practice"
+          },
+          "verbatim_quote": {
+            "type": "string",
+            "description": "Optional: 1-2 key sentences verbatim if highly AI-relevant"
+          },
+          "cross_references": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Section numbers within this act (e.g. 's 13', 's 26WE')"
+          },
+          "eu_ai_act_alignment": {
+            "type": "string",
+            "description": "Optional: which EU AI Act article(s) this provision aligns with, partially covers, or leaves a gap against (e.g. 'Partial alignment with Art 13 transparency obligations')"
+          },
+          "oecd_principles_alignment": {
+            "type": "string",
+            "description": "Optional: which OECD AI Principle(s) this provision relates to (e.g. 'Aligns with Principle 1.2 - Fairness and non-discrimination')"
+          }
+        }
+      }
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "section", "verbatim", "ai_relevance_note"],
+        "properties": {
+          "term": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "verbatim": {
+            "type": "string",
+            "description": "Verbatim definition text from the act"
+          },
+          "ai_relevance_note": {
+            "type": "string",
+            "description": "How this definition scopes AI governance under the act"
+          }
+        }
+      }
+    },
+    "cross_references_external": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["to_act", "mechanism", "note"],
+        "properties": {
+          "to_act": {
+            "type": "string",
+            "description": "Short name of the other act"
+          },
+          "mechanism": {
+            "type": "string",
+            "enum": ["incorporates", "enforces", "amends", "references", "defined-in"]
+          },
+          "note": {
+            "type": "string",
+            "description": "What the relationship does for AI governance"
+          }
+        }
+      }
+    },
+    "enforcement_mechanisms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["body", "mechanism", "applicability_to_ai"],
+        "properties": {
+          "body": {
+            "type": "string",
+            "description": "Regulator or court (e.g. 'Information Commissioner', 'Federal Court')"
+          },
+          "mechanism": {
+            "type": "string",
+            "description": "Type of enforcement action (e.g. investigation, civil penalty, criminal offence)"
+          },
+          "max_penalty": {
+            "type": "string",
+            "description": "Maximum penalty if specified in the act"
+          },
+          "applicability_to_ai": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "description": "How effective this mechanism is for AI-mediated harm"
+          }
+        }
+      }
+    },
+    "gaps_and_ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["issue", "significance", "note"],
+        "properties": {
+          "issue": {
+            "type": "string",
+            "description": "What is missing or unclear"
+          },
+          "significance": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "note": {
+            "type": "string",
+            "description": "Why this matters for AI governance; whether current text could stretch to cover or needs amendment"
+          }
+        }
+      }
+    },
+    "international_comparison_hooks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["instrument", "alignment", "note"],
+        "properties": {
+          "instrument": {
+            "type": "string",
+            "description": "Reference to international instrument (e.g. 'EU AI Act Art 13', 'GDPR Art 22', 'Canada AIDA s Z')"
+          },
+          "alignment": {
+            "type": "string",
+            "enum": ["aligned", "partial", "gap", "divergent"]
+          },
+          "note": {
+            "type": "string",
+            "description": "Brief comparison"
+          }
+        }
+      }
+    },
+    "extraction_notes": {
+      "type": "string",
+      "description": "Optional: any caveats, conversion artifacts, or methodological notes"
+    },
+    "_meta": {
+      "type": "object",
+      "required": ["prompt_version", "model", "toolkit_version", "extracted_at", "source_url"],
+      "properties": {
+        "prompt_version": {
+          "type": "string",
+          "description": "Version of the extraction prompt used (e.g. '0.1')"
+        },
+        "model": {
+          "type": "string",
+          "description": "Model identifier used for extraction (e.g. 'claude-opus-4-6')"
+        },
+        "toolkit_version": {
+          "type": "string",
+          "description": "Version of regulatory-archaeology toolkit (e.g. '0.1.0')"
+        },
+        "extracted_at": {
+          "type": "string",
+          "description": "ISO 8601 timestamp of when extraction was performed"
+        },
+        "source_url": {
+          "type": "string",
+          "description": "URL of the legislation source document"
+        }
+      }
+    }
+  }
+}
