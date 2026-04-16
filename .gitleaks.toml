@@ -8,3 +8,7 @@ id = "private-bundle-content"
 description = "Detects private bundle references that should not be in the public repo"
 regex = '''(?i)(supernormal|lock-in\s*labs?|fathom\.video|stackwalnuts|au-governance-proposal|_kernel/)'''
 tags = ["private", "bundle"]
+
+[rules.allowlist]
+regexTarget = "line"
+regexes = ['''github\.com/patrickSupernormal''']
