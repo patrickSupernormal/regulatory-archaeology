@@ -53,7 +53,7 @@ def odata_get(
     government APIs.
 
     Args:
-        base_url: API root, e.g. ``https://api.prod.legislation.gov.au/v1``.
+        base_url: API root URL (e.g. a legislation registry OData endpoint).
         path: Resource path appended to base_url, e.g. ``Titles``.
         params: Query parameters (OData $filter, $select, etc.).
         crawl_delay: Seconds to sleep after a successful request.
